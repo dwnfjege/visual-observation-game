@@ -11,7 +11,9 @@
 <title>Visual Observation Test</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -33,8 +35,14 @@ body {
     padding: 20px;
 }
 
-#intro h1 { font-size: 28px; }
-#intro p { font-size: 20px; font-weight: bold; }
+#intro h1 {
+    font-size: 28px;
+}
+
+#intro p {
+    font-size: 20px;
+    font-weight: bold;
+}
 
 button {
     padding: 15px 35px;
@@ -54,22 +62,121 @@ button {
     background: white;
 }
 
-#loading { display: none; }
+#loading {
+    display: none;
+}
 
-.shape { position: absolute; }
+.shape {
+    position: absolute;
+}
 
-#shape1 { width:35px; height:35px; background:gray; left:25%; top:25%; transform:rotate(45deg); }
-#shape2 { width:45px; height:28px; background:#999; left:65%; top:70%; border-radius:50%; }
-#shape3 { width:30px; height:30px; background:#555; left:80%; top:30%; transform:rotate(20deg); }
-#shape4 { width:38px; height:38px; background:red; left:12%; top:65%; border-radius:50%; }
-#shape5 { width:45px; height:45px; background:purple; left:45%; top:18%; transform:rotate(45deg); }
-#shape6 { width:32px; height:55px; background:green; left:72%; top:15%; border-radius:8px; }
-#shape7 { width:50px; height:30px; background:yellow; left:20%; top:82%; border-radius:50%; }
-#shape8 { width:36px; height:36px; background:pink; left:88%; top:65%; transform:rotate(30deg); }
-#shape9 { width:30px; height:30px; background:teal; left:55%; top:80%; border-radius:50%; }
-#shape10 { width:42px; height:42px; background:brown; left:8%; top:20%; transform:rotate(15deg); }
-#shape11 { width:25px; height:50px; background:limegreen; left:35%; top:60%; border-radius:50%; }
-#shape12 { width:40px; height:40px; background:cyan; left:60%; top:40%; transform:rotate(45deg); }
+#shape1 {
+    width: 35px;
+    height: 35px;
+    background: gray;
+    left: 25%;
+    top: 25%;
+    transform: rotate(45deg);
+}
+
+#shape2 {
+    width: 45px;
+    height: 28px;
+    background: #999;
+    left: 65%;
+    top: 70%;
+    border-radius: 50%;
+}
+
+#shape3 {
+    width: 30px;
+    height: 30px;
+    background: #555;
+    left: 80%;
+    top: 30%;
+    transform: rotate(20deg);
+}
+
+#shape4 {
+    width: 38px;
+    height: 38px;
+    background: red;
+    left: 12%;
+    top: 65%;
+    border-radius: 50%;
+}
+
+#shape5 {
+    width: 45px;
+    height: 45px;
+    background: purple;
+    left: 45%;
+    top: 18%;
+    transform: rotate(45deg);
+}
+
+#shape6 {
+    width: 32px;
+    height: 55px;
+    background: green;
+    left: 72%;
+    top: 15%;
+    border-radius: 8px;
+}
+
+#shape7 {
+    width: 50px;
+    height: 30px;
+    background: yellow;
+    left: 20%;
+    top: 82%;
+    border-radius: 50%;
+}
+
+#shape8 {
+    width: 36px;
+    height: 36px;
+    background: pink;
+    left: 88%;
+    top: 65%;
+    transform: rotate(30deg);
+}
+
+#shape9 {
+    width: 30px;
+    height: 30px;
+    background: teal;
+    left: 55%;
+    top: 80%;
+    border-radius: 50%;
+}
+
+#shape10 {
+    width: 42px;
+    height: 42px;
+    background: brown;
+    left: 8%;
+    top: 20%;
+    transform: rotate(15deg);
+}
+
+#shape11 {
+    width: 25px;
+    height: 50px;
+    background: limegreen;
+    left: 35%;
+    top: 60%;
+    border-radius: 50%;
+}
+
+#shape12 {
+    width: 40px;
+    height: 40px;
+    background: cyan;
+    left: 60%;
+    top: 40%;
+    transform: rotate(45deg);
+}
 
 .blue-circle {
     position: absolute;
@@ -163,10 +270,14 @@ function startGame() {
 
     const thisRun = blueRunID;
 
-    gameTimeout(() => createBlueWave(thisRun), Math.random() * 2000 + 300);
+    gameTimeout(() => {
+        createBlueWave(thisRun);
+    }, Math.random() * 2000 + 300);
 
     gameTimeout(() => {
-        if (running && thisRun === blueRunID) startOrangeDiamond();
+        if (running && thisRun === blueRunID) {
+            startOrangeDiamond();
+        }
     }, Math.random() * 12000 + 8000);
 }
 
@@ -178,11 +289,16 @@ function createBlueWave(thisRun) {
         return;
     }
 
-    const amount = Math.min(CIRCLES_PER_WAVE, TOTAL_CIRCLES - circlesCreated);
+    // Never create more than two circles at once.
+    const amount = Math.min(
+        CIRCLES_PER_WAVE,
+        TOTAL_CIRCLES - circlesCreated
+    );
 
     for (let i = 0; i < amount; i++) {
         gameTimeout(() => {
             if (!running || thisRun !== blueRunID) return;
+
             createBlueCircle(thisRun);
         }, i * 120);
     }
@@ -190,6 +306,8 @@ function createBlueWave(thisRun) {
 
 function createBlueCircle(thisRun) {
     if (!running || thisRun !== blueRunID) return;
+
+    // Safety check: maximum of two visible blue circles.
     if (activeCircles >= 2) return;
 
     const circle = document.createElement("div");
@@ -222,7 +340,8 @@ function createBlueCircle(thisRun) {
 
         if (circlesCreated < TOTAL_CIRCLES) {
             if (activeCircles === 0) {
-                gameTimeout(() => createBlueWave(thisRun), Math.random() * 600 + 500);
+                gameTimeout(() => createBlueWave(thisRun),
+                    Math.random() * 600 + 500);
             }
         } else if (activeCircles === 0) {
             finishGame();
@@ -235,7 +354,9 @@ function startOrangeDiamond() {
 
     const diamond = document.createElement("div");
     diamond.className = "orange-diamond";
-    diamond.style.top = Math.random() * (window.innerHeight - 40) + "px";
+
+    diamond.style.top =
+        Math.random() * (window.innerHeight - 40) + "px";
 
     document.getElementById("game").appendChild(diamond);
 
@@ -244,8 +365,13 @@ function startOrangeDiamond() {
         diamond.style.left = (window.innerWidth + 40) + "px";
     });
 
-    gameTimeout(() => diamond.style.opacity = "0", 600);
-    gameTimeout(() => diamond.remove(), 1000);
+    gameTimeout(() => {
+        diamond.style.opacity = "0";
+    }, 600);
+
+    gameTimeout(() => {
+        diamond.remove();
+    }, 1000);
 }
 
 function finishGame() {
@@ -257,7 +383,7 @@ function finishGame() {
     document.getElementById("game").style.display = "none";
     document.getElementById("loading").style.display = "flex";
 
-    setTimeout(() => {
+    gameTimeout(() => {
         window.location.href = "https://tally.so/r/ODM1zg";
     }, 2500);
 }
