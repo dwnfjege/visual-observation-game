@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -383,13 +384,13 @@ function startBlueCircle() {
             return;
           }
 
-          circle.style.transition = "left 1.7s linear";
+          circle.style.transition = "left 2.0s linear";
           circle.style.left = (window.innerWidth + 80) + "px";
         }, 30);
 
         gameTimeout(function() {
           circle.remove();
-        }, 2100);
+        }, 2400);
 
       }, i * 120);
     }
