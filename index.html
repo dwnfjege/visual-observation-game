@@ -346,7 +346,7 @@ function startBlueCircle() {
   const thisRun = blueRunID;
   let passes = 0;
 
-  const totalPasses = 35;
+  const totalPasses = 25;
   const circlesPerWave = 2;
 
   function createBlueCircle() {
@@ -425,14 +425,14 @@ function startOrangeDiamond() {
 
     diamond.style.transition = "none";
     diamond.style.top = randomY + "px";
-    diamond.style.left = "-30px";
+    diamond.style.left = "-60px";
     diamond.style.opacity = "0.85";
 
     requestAnimationFrame(function() {
       if (!running) return;
 
       // ORANGE DIAMOND SPEED: 0.2 SECONDS
-      diamond.style.transition = "left 0.2s linear";
+      diamond.style.transition = "left 0.4s linear";
       diamond.style.left = (window.innerWidth + 30) + "px";
     });
 
