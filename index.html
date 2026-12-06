@@ -1,6 +1,5 @@
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -200,11 +199,11 @@ button:hover { opacity: 0.85; }
   transform: rotate(45deg);
 }
 
-/* SUBTLE ORANGE DIAMOND */
+/* ORANGE SQUARE */
 #orangeDiamond {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 14px;
+  height: 14px;
   background: #c77a32;
   transform: rotate(45deg);
   left: -70px;
@@ -384,13 +383,14 @@ function startBlueCircle() {
             return;
           }
 
-          circle.style.transition = "left 1.7s linear";
+          // BLUE CIRCLE SPEED: 1.9 SECONDS
+          circle.style.transition = "left 1.9s linear";
           circle.style.left = (window.innerWidth + 80) + "px";
         }, 30);
 
         gameTimeout(function() {
           circle.remove();
-        }, 2100);
+        }, 2300);
 
       }, i * 120);
     }
@@ -403,7 +403,7 @@ function startBlueCircle() {
         if (running && thisRun === blueRunID) {
           finishGame();
         }
-      }, (waveSize - 1) * 120 + 2200);
+      }, (waveSize - 1) * 120 + 2400);
     }
   }
 
@@ -411,7 +411,7 @@ function startBlueCircle() {
   gameTimeout(createBlueCircle, firstDelay);
 }
 
-/* ORANGE DIAMOND */
+/* ORANGE SQUARE */
 function startOrangeDiamond() {
   const delay = Math.random() * 12000 + 8000;
 
@@ -431,7 +431,7 @@ function startOrangeDiamond() {
     requestAnimationFrame(function() {
       if (!running) return;
 
-      // ORANGE DIAMOND SPEED: 0.2 SECONDS
+      // ORANGE SPEED: 0.2 SECONDS
       diamond.style.transition = "left 0.2s linear";
       diamond.style.left = (window.innerWidth + 30) + "px";
     });
