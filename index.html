@@ -203,8 +203,8 @@ button:hover { opacity: 0.85; }
 /* SUBTLE ORANGE DIAMOND */
 #orangeDiamond {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 15px;
+  height: 15px;
   background: #c77a32;
   transform: rotate(45deg);
   left: -70px;
@@ -346,7 +346,7 @@ function startBlueCircle() {
   const thisRun = blueRunID;
   let passes = 0;
 
-  const totalPasses = 25;
+  const totalPasses = 30;
   const circlesPerWave = 2;
 
   function createBlueCircle() {
@@ -431,7 +431,7 @@ function startOrangeDiamond() {
     requestAnimationFrame(function() {
       if (!running) return;
 
-      // ORANGE DIAMOND SPEED: 0.2 SECONDS
+      // ORANGE DIAMOND SPEED: 0.5 SECONDS
       diamond.style.transition = "left 0.4s linear";
       diamond.style.left = (window.innerWidth + 30) + "px";
     });
