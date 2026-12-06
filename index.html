@@ -1,407 +1,474 @@
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visual Observation Test</title>
+<title>Visual Observation Game</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: white;
-    overflow: hidden;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
 }
 
-#intro, #loading {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: white;
-    z-index: 10;
-    padding: 20px;
+.screen {
+  width: 100vw;
+  height: 100vh;
 }
 
-#intro h1 {
-    font-size: 28px;
+.hidden { display: none !important; }
+
+/* INTRO */
+#intro {
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-#intro p {
-    font-size: 20px;
-    font-weight: bold;
+.card {
+  width: 90%;
+  max-width: 600px;
+  padding: 35px;
+  background: #222;
+  border-radius: 18px;
+}
+
+.card h1 { margin-top: 0; }
+
+.card p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.warning {
+  color: #58a6ff;
+  font-size: 22px !important;
+  font-weight: bold;
 }
 
 button {
-    padding: 15px 35px;
-    font-size: 20px;
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    background: #222;
-    color: white;
+  padding: 15px 35px;
+  border: 0;
+  border-radius: 10px;
+  background: #287cff;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
 }
 
-#game {
-    display: none;
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    background: white;
+button:hover { opacity: 0.85; }
+
+/* GAME */
+#game { background: #eee; }
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f2f2f2;
 }
 
-#loading {
-    display: none;
+#blueCircle { display: none; }
+
+/* BLUE CIRCLES */
+.blueCircleExtra {
+  position: absolute;
+  border-radius: 50%;
+  background: #087cff;
+  z-index: 20;
+  pointer-events: none;
 }
 
-.shape {
-    position: absolute;
-}
+/* DISTRACTIONS */
+.shape { position: absolute; }
 
 #shape1 {
-    width: 35px;
-    height: 35px;
-    background: gray;
-    left: 25%;
-    top: 25%;
-    transform: rotate(45deg);
+  width: 35px;
+  height: 35px;
+  background: #777;
+  left: 25%;
+  top: 25%;
+  transform: rotate(45deg);
 }
 
 #shape2 {
-    width: 45px;
-    height: 28px;
-    background: #999;
-    left: 65%;
-    top: 70%;
-    border-radius: 50%;
+  width: 45px;
+  height: 28px;
+  background: #999;
+  left: 65%;
+  top: 70%;
+  border-radius: 50%;
 }
 
 #shape3 {
-    width: 30px;
-    height: 30px;
-    background: #555;
-    left: 80%;
-    top: 30%;
-    transform: rotate(20deg);
+  width: 30px;
+  height: 30px;
+  background: #555;
+  left: 80%;
+  top: 30%;
+  transform: rotate(20deg);
 }
 
 #shape4 {
-    width: 38px;
-    height: 38px;
-    background: red;
-    left: 12%;
-    top: 65%;
-    border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  background: red;
+  left: 12%;
+  top: 65%;
+  border-radius: 50%;
 }
 
 #shape5 {
-    width: 45px;
-    height: 45px;
-    background: purple;
-    left: 45%;
-    top: 18%;
-    transform: rotate(45deg);
+  width: 45px;
+  height: 45px;
+  background: purple;
+  left: 45%;
+  top: 18%;
+  transform: rotate(45deg);
 }
 
 #shape6 {
-    width: 32px;
-    height: 55px;
-    background: green;
-    left: 72%;
-    top: 15%;
-    border-radius: 8px;
+  width: 32px;
+  height: 55px;
+  background: green;
+  left: 72%;
+  top: 15%;
+  border-radius: 8px;
 }
 
 #shape7 {
-    width: 50px;
-    height: 30px;
-    background: yellow;
-    left: 20%;
-    top: 82%;
-    border-radius: 50%;
+  width: 50px;
+  height: 30px;
+  background: yellow;
+  left: 20%;
+  top: 82%;
+  border-radius: 50%;
 }
 
 #shape8 {
-    width: 36px;
-    height: 36px;
-    background: pink;
-    left: 88%;
-    top: 65%;
-    transform: rotate(30deg);
+  width: 36px;
+  height: 36px;
+  background: pink;
+  left: 88%;
+  top: 65%;
+  transform: rotate(30deg);
 }
 
 #shape9 {
-    width: 30px;
-    height: 30px;
-    background: teal;
-    left: 55%;
-    top: 80%;
-    border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: teal;
+  left: 55%;
+  top: 80%;
+  border-radius: 50%;
 }
 
 #shape10 {
-    width: 42px;
-    height: 42px;
-    background: brown;
-    left: 8%;
-    top: 20%;
-    transform: rotate(15deg);
+  width: 42px;
+  height: 42px;
+  background: brown;
+  left: 8%;
+  top: 20%;
+  transform: rotate(15deg);
 }
 
 #shape11 {
-    width: 25px;
-    height: 50px;
-    background: limegreen;
-    left: 35%;
-    top: 60%;
-    border-radius: 50%;
+  width: 25px;
+  height: 50px;
+  background: limegreen;
+  left: 35%;
+  top: 60%;
+  border-radius: 50%;
 }
 
 #shape12 {
-    width: 40px;
-    height: 40px;
-    background: cyan;
-    left: 60%;
-    top: 40%;
-    transform: rotate(45deg);
+  width: 40px;
+  height: 40px;
+  background: cyan;
+  left: 60%;
+  top: 40%;
+  transform: rotate(45deg);
 }
 
-.blue-circle {
-    position: absolute;
-    width: 25px;
-    height: 25px;
-    background: blue;
-    border-radius: 50%;
-    top: 0;
-    left: -100px;
-    transition: left 2.7s linear;
+/* ORANGE SQUARE */
+#orangeDiamond {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #c77a32;
+  transform: rotate(45deg);
+  left: -70px;
+  opacity: 0;
+  z-index: 25;
+  pointer-events: none;
 }
 
-.orange-diamond {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: #c77a32;
-    transform: rotate(45deg);
-    top: 50%;
-    left: -40px;
-    opacity: 0;
-    transition: left 0.2s linear, opacity 0.2s;
+/* LOADING */
+#loading {
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
+
+.loadingText { font-size: 22px; }
 </style>
 </head>
 
 <body>
 
-<div id="intro">
-    <h1>Visual Observation Test</h1>
-    <p>IMPORTANT: WATCH THE BLUE CIRCLES.</p>
-    <p>Pay close attention to the moving blue circles.</p>
+<!-- INTRO -->
+<div id="intro" class="screen">
+  <div class="card">
+    <h1>Visual Observation Game</h1>
+
+    <p class="warning">
+      IMPORTANT: WATCH THE BLUE CIRCLES.
+    </p>
+
+    <p>
+      Your main task is to pay close attention to every
+      <strong>blue circle</strong> that crosses the screen.
+    </p>
+
+    <p>
+      There will be other colors, shapes, and distractions.
+      Try to ignore them and focus on the blue circles.
+    </p>
+
+    <p>
+      Multiple blue circles may be on the screen
+      at the same time.
+    </p>
+
     <button onclick="startGame()">Start</button>
+  </div>
 </div>
 
-<div id="game">
-    <div class="shape" id="shape1"></div>
-    <div class="shape" id="shape2"></div>
-    <div class="shape" id="shape3"></div>
-    <div class="shape" id="shape4"></div>
-    <div class="shape" id="shape5"></div>
-    <div class="shape" id="shape6"></div>
-    <div class="shape" id="shape7"></div>
-    <div class="shape" id="shape8"></div>
-    <div class="shape" id="shape9"></div>
-    <div class="shape" id="shape10"></div>
-    <div class="shape" id="shape11"></div>
-    <div class="shape" id="shape12"></div>
+<!-- GAME -->
+<div id="game" class="screen hidden">
+  <div id="gameArea">
+
+    <div id="blueCircle"></div>
+
+    <div id="shape1" class="shape"></div>
+    <div id="shape2" class="shape"></div>
+    <div id="shape3" class="shape"></div>
+    <div id="shape4" class="shape"></div>
+    <div id="shape5" class="shape"></div>
+    <div id="shape6" class="shape"></div>
+    <div id="shape7" class="shape"></div>
+    <div id="shape8" class="shape"></div>
+    <div id="shape9" class="shape"></div>
+    <div id="shape10" class="shape"></div>
+    <div id="shape11" class="shape"></div>
+    <div id="shape12" class="shape"></div>
+
+    <div id="orangeDiamond"></div>
+
+  </div>
 </div>
 
-<div id="loading">
-    <h2>Test Complete</h2>
-    <p>Loading next page...</p>
+<!-- LOADING -->
+<div id="loading" class="screen hidden">
+  <div class="loadingText">
+    <p>Thank you for participating.</p>
+    <p>Opening the survey...</p>
+  </div>
 </div>
 
 <script>
-const TOTAL_CIRCLES = 30;
-const CIRCLES_PER_WAVE = 2;
-const CIRCLE_SPEED = 2700;
 
-let circlesCreated = 0;
 let running = false;
-let gameTimers = [];
+let orangeTimer = null;
 let blueRunID = 0;
-let activeCircles = 0;
+let gameTimers = [];
 
+/* MANAGED TIMERS */
 function gameTimeout(callback, delay) {
-    const timer = setTimeout(callback, delay);
-    gameTimers.push(timer);
-    return timer;
+  const timer = setTimeout(callback, delay);
+  gameTimers.push(timer);
+  return timer;
 }
 
-function clearGameTimers() {
-    gameTimers.forEach(timer => clearTimeout(timer));
-    gameTimers = [];
-}
-
+/* START GAME */
 function startGame() {
-    clearGameTimers();
+  if (running) return;
 
-    circlesCreated = 0;
-    activeCircles = 0;
-    running = true;
-    blueRunID++;
+  running = true;
+  resetGame();
 
-    document.getElementById("intro").style.display = "none";
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("game").style.display = "block";
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
 
-    document.querySelectorAll(".blue-circle, .orange-diamond").forEach(el => el.remove());
-
-    const thisRun = blueRunID;
-
-    gameTimeout(() => {
-        createBlueWave(thisRun);
-    }, Math.random() * 2000 + 300);
-
-    gameTimeout(() => {
-        if (running && thisRun === blueRunID) {
-            startOrangeDiamond();
-        }
-    }, Math.random() * 12000 + 8000);
+  startBlueCircle();
+  startOrangeDiamond();
 }
 
-function createBlueWave(thisRun) {
-    if (!running || thisRun !== blueRunID) return;
+/* RESET GAME */
+function resetGame() {
+  gameTimers.forEach(clearTimeout);
+  gameTimers = [];
 
-    if (circlesCreated >= TOTAL_CIRCLES) {
-        if (activeCircles === 0) finishGame();
-        return;
-    }
+  if (orangeTimer) {
+    clearTimeout(orangeTimer);
+    orangeTimer = null;
+  }
 
-    // Never create more than two circles at once.
-    const amount = Math.min(
-        CIRCLES_PER_WAVE,
-        TOTAL_CIRCLES - circlesCreated
-    );
+  blueRunID++;
 
-    for (let i = 0; i < amount; i++) {
-        gameTimeout(() => {
-            if (!running || thisRun !== blueRunID) return;
+  document.querySelectorAll(".blueCircleExtra").forEach(function(circle) {
+    circle.remove();
+  });
 
-            createBlueCircle(thisRun);
-        }, i * 120);
-    }
+  const diamond = document.getElementById("orangeDiamond");
+
+  diamond.style.transition = "none";
+  diamond.style.left = "-70px";
+  diamond.style.opacity = "0";
 }
 
-function createBlueCircle(thisRun) {
-    if (!running || thisRun !== blueRunID) return;
+/* BLUE CIRCLES */
+function startBlueCircle() {
+  const thisRun = blueRunID;
+  let passes = 0;
 
-    // Safety check: maximum of two visible blue circles.
-    if (activeCircles >= 2) return;
+  const totalPasses = 48;
+  const circlesPerWave = 3;
 
-    const circle = document.createElement("div");
-    circle.className = "blue-circle";
+  function createBlueCircle() {
+    if (!running || thisRun !== blueRunID || passes >= totalPasses) {
+      return;
+    }
 
-    const game = document.getElementById("game");
-    const height = game.clientHeight;
-    const width = game.clientWidth;
+    const waveSize = Math.min(circlesPerWave, totalPasses - passes);
+    passes += waveSize;
 
-    circle.style.top = Math.random() * Math.max(0, height - 35) + "px";
-    circle.style.left = "-120px";
-
-    game.appendChild(circle);
-
-    circlesCreated++;
-    activeCircles++;
-
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            if (!running || thisRun !== blueRunID) return;
-            circle.style.left = (width + 80) + "px";
-        });
-    });
-
-    gameTimeout(() => {
-        circle.remove();
-        activeCircles = Math.max(0, activeCircles - 1);
-
+    for (let i = 0; i < waveSize; i++) {
+      gameTimeout(function() {
         if (!running || thisRun !== blueRunID) return;
 
-        if (circlesCreated < TOTAL_CIRCLES) {
-            if (activeCircles === 0) {
-                gameTimeout(() => createBlueWave(thisRun),
-                    Math.random() * 600 + 500);
-            }
-        } else if (activeCircles === 0) {
-            finishGame();
+        const circle = document.createElement("div");
+        circle.className = "blueCircleExtra";
+
+        circle.style.left = (-80 - Math.random() * 100) + "px";
+
+        const randomY =
+          Math.random() * (window.innerHeight - 120) + 60;
+
+        circle.style.top = randomY + "px";
+
+        const randomSize = Math.random() * 14 + 34;
+
+        circle.style.width = randomSize + "px";
+        circle.style.height = randomSize + "px";
+
+        document.getElementById("gameArea").appendChild(circle);
+
+        gameTimeout(function() {
+          if (!running || thisRun !== blueRunID) {
+            circle.remove();
+            return;
+          }
+
+          // BLUE CIRCLE SPEED: 2.2 SECONDS
+          circle.style.transition = "left 2.2s linear";
+          circle.style.left = (window.innerWidth + 80) + "px";
+        }, 30);
+
+        gameTimeout(function() {
+          circle.remove();
+        }, 2300);
+
+      }, i * 120);
+    }
+
+    if (passes < totalPasses) {
+      const nextDelay = Math.random() * 600 + 500;
+      gameTimeout(createBlueCircle, nextDelay);
+    } else {
+      gameTimeout(function() {
+        if (running && thisRun === blueRunID) {
+          finishGame();
         }
-    }, CIRCLE_SPEED + 150);
+      }, (waveSize - 1) * 120 + 2400);
+    }
+  }
+
+  const firstDelay = Math.random() * 2000 + 300;
+  gameTimeout(createBlueCircle, firstDelay);
 }
 
+/* ORANGE SQUARE */
 function startOrangeDiamond() {
+  const delay = Math.random() * 12000 + 8000;
+
+  orangeTimer = gameTimeout(function() {
     if (!running) return;
 
-    const diamond = document.createElement("div");
-    diamond.className = "orange-diamond";
+    const diamond = document.getElementById("orangeDiamond");
 
-    diamond.style.top =
-        Math.random() * (window.innerHeight - 40) + "px";
+    const randomY =
+      Math.random() * (window.innerHeight - 100) + 50;
 
-    document.getElementById("game").appendChild(diamond);
+    diamond.style.transition = "none";
+    diamond.style.top = randomY + "px";
+    diamond.style.left = "-30px";
+    diamond.style.opacity = "0.85";
 
-    requestAnimationFrame(() => {
-        diamond.style.opacity = "0.85";
-        diamond.style.left = (window.innerWidth + 40) + "px";
+    requestAnimationFrame(function() {
+      if (!running) return;
+
+      // ORANGE SPEED: 0.2 SECONDS
+      diamond.style.transition = "left 0.2s linear";
+      diamond.style.left = (window.innerWidth + 30) + "px";
     });
 
-    gameTimeout(() => {
-        diamond.style.opacity = "0";
+    gameTimeout(function() {
+      if (running) diamond.style.opacity = "0";
     }, 600);
 
-    gameTimeout(() => {
-        diamond.remove();
-    }, 1000);
+  }, delay);
 }
 
+/* FINISH GAME */
 function finishGame() {
-    if (!running) return;
+  if (!running) return;
 
-    running = false;
-    clearGameTimers();
+  running = false;
+  blueRunID++;
 
-    document.getElementById("game").style.display = "none";
-    document.getElementById("loading").style.display = "flex";
+  gameTimers.forEach(clearTimeout);
+  gameTimers = [];
 
-    gameTimeout(() => {
-        window.location.href = "https://tally.so/r/ODM1zg";
-    }, 2500);
+  if (orangeTimer) {
+    clearTimeout(orangeTimer);
+    orangeTimer = null;
+  }
+
+  document.querySelectorAll(".blueCircleExtra").forEach(function(circle) {
+    circle.remove();
+  });
+
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("loading").classList.remove("hidden");
+
+  setTimeout(function() {
+    window.location.href = "https://tally.so/r/ODM1zg";
+  }, 1200);
 }
 
-function resetGame() {
-    clearGameTimers();
-    running = false;
-    blueRunID++;
-
-    circlesCreated = 0;
-    activeCircles = 0;
-
-    document.querySelectorAll(".blue-circle, .orange-diamond").forEach(el => el.remove());
-
-    document.getElementById("game").style.display = "none";
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("intro").style.display = "flex";
-}
 </script>
 
 </body>
