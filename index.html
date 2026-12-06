@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -216,12 +217,12 @@ button:hover {
   transform: rotate(45deg);
 }
 
-/* ORANGE DIAMOND */
+/* SMALL ORANGE DIAMOND */
 
 #orangeDiamond {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 14px;
+  height: 14px;
   background: orange;
   transform: rotate(45deg);
   left: -70px;
@@ -252,7 +253,6 @@ button:hover {
 <!-- INTRO -->
 
 <div id="intro" class="screen">
-
   <div class="card">
 
     <h1>Visual Observation Game</h1>
@@ -276,18 +276,14 @@ button:hover {
       at the same time.
     </p>
 
-    <button onclick="startGame()">
-      Start
-    </button>
+    <button onclick="startGame()">Start</button>
 
   </div>
-
 </div>
 
 <!-- GAME -->
 
 <div id="game" class="screen hidden">
-
   <div id="gameArea">
 
     <div id="blueCircle"></div>
@@ -308,18 +304,15 @@ button:hover {
     <div id="orangeDiamond"></div>
 
   </div>
-
 </div>
 
 <!-- LOADING -->
 
 <div id="loading" class="screen hidden">
-
   <div class="loadingText">
     <p>Thank you for participating.</p>
     <p>Opening the survey...</p>
   </div>
-
 </div>
 
 <script>
@@ -327,6 +320,15 @@ button:hover {
 let running = false;
 let orangeTimer = null;
 let blueRunID = 0;
+let gameTimers = [];
+
+/* MANAGED TIMERS */
+
+function gameTimeout(callback, delay) {
+  const timer = setTimeout(callback, delay);
+  gameTimers.push(timer);
+  return timer;
+}
 
 /* START GAME */
 
@@ -349,6 +351,9 @@ function startGame() {
 /* RESET GAME */
 
 function resetGame() {
+
+  gameTimers.forEach(clearTimeout);
+  gameTimers = [];
 
   if (orangeTimer) {
     clearTimeout(orangeTimer);
@@ -373,8 +378,8 @@ function resetGame() {
 function startBlueCircle() {
 
   const thisRun = blueRunID;
-
   let passes = 0;
+
   const totalPasses = 48;
   const circlesPerWave = 3;
 
@@ -393,25 +398,21 @@ function startBlueCircle() {
 
     for (let i = 0; i < waveSize; i++) {
 
-      setTimeout(function() {
+      gameTimeout(function() {
 
         if (!running || thisRun !== blueRunID) return;
 
         const circle = document.createElement("div");
-
         circle.className = "blueCircleExtra";
 
-        // Random starting position
         circle.style.left =
           (-80 - Math.random() * 100) + "px";
 
-        // Random height
         const randomY =
           Math.random() * (window.innerHeight - 120) + 60;
 
         circle.style.top = randomY + "px";
 
-        // Random size
         const randomSize = Math.random() * 14 + 34;
 
         circle.style.width = randomSize + "px";
@@ -419,54 +420,51 @@ function startBlueCircle() {
 
         document.getElementById("gameArea").appendChild(circle);
 
-        // Start movement
-        setTimeout(function() {
+        gameTimeout(function() {
 
           if (!running || thisRun !== blueRunID) {
             circle.remove();
             return;
           }
 
-          circle.style.transition = "left 0.7s linear";
+          // BLUE CIRCLE SPEED: 1.5 SECONDS
+          circle.style.transition = "left 1.5s linear";
           circle.style.left =
             (window.innerWidth + 80) + "px";
 
         }, 30);
 
         // Remove after crossing
-        setTimeout(function() {
+        gameTimeout(function() {
           circle.remove();
-        }, 1100);
+        }, 1900);
 
       }, i * 120);
     }
 
-    // Start another wave
     if (passes < totalPasses) {
 
       const nextDelay =
         Math.random() * 600 + 500;
 
-      setTimeout(createBlueCircle, nextDelay);
+      gameTimeout(createBlueCircle, nextDelay);
 
     } else {
 
-      // Wait for the final wave to finish
-      setTimeout(function() {
+      gameTimeout(function() {
 
         if (running && thisRun === blueRunID) {
           finishGame();
         }
 
-      }, (waveSize - 1) * 120 + 1200);
+      }, (waveSize - 1) * 120 + 2000);
     }
   }
 
-  // Random first wave
   const firstDelay =
     Math.random() * 2000 + 300;
 
-  setTimeout(createBlueCircle, firstDelay);
+  gameTimeout(createBlueCircle, firstDelay);
 }
 
 /* ORANGE DIAMOND */
@@ -476,14 +474,13 @@ function startOrangeDiamond() {
   const delay =
     Math.random() * 17000 + 8000;
 
-  orangeTimer = setTimeout(function() {
+  orangeTimer = gameTimeout(function() {
 
     if (!running) return;
 
     const diamond =
       document.getElementById("orangeDiamond");
 
-    // Random height
     const randomY =
       Math.random() * (window.innerHeight - 100) + 50;
 
@@ -491,10 +488,10 @@ function startOrangeDiamond() {
     diamond.style.left = "-70px";
     diamond.style.opacity = "1";
 
-    // Orange diamond movement
-    diamond.style.transition = "left 0.3s linear";
+    // ORANGE DIAMOND SPEED: 0.15 SECONDS
+    diamond.style.transition = "left 0.15s linear";
 
-    setTimeout(function() {
+    gameTimeout(function() {
 
       if (!running) return;
 
@@ -503,7 +500,7 @@ function startOrangeDiamond() {
 
     }, 20);
 
-    setTimeout(function() {
+    gameTimeout(function() {
 
       if (running) {
         diamond.style.opacity = "0";
@@ -523,6 +520,9 @@ function finishGame() {
   running = false;
   blueRunID++;
 
+  gameTimers.forEach(clearTimeout);
+  gameTimers = [];
+
   if (orangeTimer) {
     clearTimeout(orangeTimer);
     orangeTimer = null;
@@ -535,7 +535,7 @@ function finishGame() {
   document.getElementById("game").classList.add("hidden");
   document.getElementById("loading").classList.remove("hidden");
 
-  // Open the original Tally survey
+  // ORIGINAL TALLY SURVEY
   setTimeout(function() {
     window.location.href = "https://tally.so/r/ODM1zg";
   }, 1200);
@@ -545,5 +545,4 @@ function finishGame() {
 
 </body>
 </html>
-
 
