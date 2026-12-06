@@ -1,18 +1,338 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Observation Game</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.screen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* INTRO */
+
+#intro {
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 600px;
+  padding: 35px;
+  background: #222;
+  border-radius: 18px;
+}
+
+.card h1 {
+  margin-top: 0;
+}
+
+.card p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.warning {
+  color: #58a6ff;
+  font-size: 22px !important;
+  font-weight: bold;
+}
+
+button {
+  padding: 15px 35px;
+  border: 0;
+  border-radius: 10px;
+  background: #287cff;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* GAME */
+
+#game {
+  background: #eee;
+}
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+/* BLUE CIRCLES */
+
+#blueCircle {
+  display: none;
+}
+
+.blueCircleExtra {
+  position: absolute;
+  border-radius: 50%;
+  background: #087cff;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* DISTRACTIONS */
+
+.shape {
+  position: absolute;
+}
+
+#shape1 {
+  width: 35px;
+  height: 35px;
+  background: #777;
+  left: 25%;
+  top: 25%;
+  transform: rotate(45deg);
+}
+
+#shape2 {
+  width: 45px;
+  height: 28px;
+  background: #999;
+  left: 65%;
+  top: 70%;
+  border-radius: 50%;
+}
+
+#shape3 {
+  width: 30px;
+  height: 30px;
+  background: #555;
+  left: 80%;
+  top: 30%;
+  transform: rotate(20deg);
+}
+
+#shape4 {
+  width: 38px;
+  height: 38px;
+  background: red;
+  left: 12%;
+  top: 65%;
+  border-radius: 50%;
+}
+
+#shape5 {
+  width: 45px;
+  height: 45px;
+  background: purple;
+  left: 45%;
+  top: 18%;
+  transform: rotate(45deg);
+}
+
+#shape6 {
+  width: 32px;
+  height: 55px;
+  background: green;
+  left: 72%;
+  top: 15%;
+  border-radius: 8px;
+}
+
+#shape7 {
+  width: 50px;
+  height: 30px;
+  background: yellow;
+  left: 20%;
+  top: 82%;
+  border-radius: 50%;
+}
+
+#shape8 {
+  width: 36px;
+  height: 36px;
+  background: pink;
+  left: 88%;
+  top: 65%;
+  transform: rotate(30deg);
+}
+
+#shape9 {
+  width: 30px;
+  height: 30px;
+  background: teal;
+  left: 55%;
+  top: 80%;
+  border-radius: 50%;
+}
+
+#shape10 {
+  width: 42px;
+  height: 42px;
+  background: brown;
+  left: 8%;
+  top: 20%;
+  transform: rotate(15deg);
+}
+
+#shape11 {
+  width: 25px;
+  height: 50px;
+  background: limegreen;
+  left: 35%;
+  top: 60%;
+  border-radius: 50%;
+}
+
+#shape12 {
+  width: 40px;
+  height: 40px;
+  background: cyan;
+  left: 60%;
+  top: 40%;
+  transform: rotate(45deg);
+}
+
+/* ORANGE DIAMOND */
+
+#orangeDiamond {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: orange;
+  transform: rotate(45deg);
+  left: -70px;
+  opacity: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* LOADING */
+
+#loading {
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.loadingText {
+  font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro" class="screen">
+
+  <div class="card">
+
+    <h1>Visual Observation Game</h1>
+
+    <p class="warning">
+      IMPORTANT: WATCH THE BLUE CIRCLES.
+    </p>
+
+    <p>
+      Your main task is to pay close attention to every
+      <strong>blue circle</strong> that crosses the screen.
+    </p>
+
+    <p>
+      There will be other colors, shapes, and distractions.
+      Try to ignore them and focus on the blue circles.
+    </p>
+
+    <p>
+      Multiple blue circles may be on the screen
+      at the same time.
+    </p>
+
+    <button onclick="startGame()">
+      Start
+    </button>
+
+  </div>
+
+</div>
+
+<!-- GAME -->
+
+<div id="game" class="screen hidden">
+
+  <div id="gameArea">
+
+    <div id="blueCircle"></div>
+
+    <div id="shape1" class="shape"></div>
+    <div id="shape2" class="shape"></div>
+    <div id="shape3" class="shape"></div>
+    <div id="shape4" class="shape"></div>
+    <div id="shape5" class="shape"></div>
+    <div id="shape6" class="shape"></div>
+    <div id="shape7" class="shape"></div>
+    <div id="shape8" class="shape"></div>
+    <div id="shape9" class="shape"></div>
+    <div id="shape10" class="shape"></div>
+    <div id="shape11" class="shape"></div>
+    <div id="shape12" class="shape"></div>
+
+    <div id="orangeDiamond"></div>
+
+  </div>
+
+</div>
+
+<!-- LOADING -->
+
+<div id="loading" class="screen hidden">
+
+  <div class="loadingText">
+    <p>Thank you for participating.</p>
+    <p>Opening the survey...</p>
+  </div>
+
+</div>
+
 <script>
 
 let running = false;
 let orangeTimer = null;
 let blueRunID = 0;
 
-
 /* START GAME */
 
 function startGame() {
 
-  if (running) {
-    return;
-  }
+  if (running) return;
 
   running = true;
 
@@ -25,7 +345,6 @@ function startGame() {
   startBlueCircle();
   startOrangeDiamond();
 }
-
 
 /* RESET GAME */
 
@@ -45,37 +364,41 @@ function resetGame() {
   const diamond = document.getElementById("orangeDiamond");
 
   diamond.style.transition = "none";
-  diamond.style.left = "-60px";
+  diamond.style.left = "-70px";
   diamond.style.opacity = "0";
 }
-
 
 /* BLUE CIRCLES */
 
 function startBlueCircle() {
 
   const thisRun = blueRunID;
+
   let passes = 0;
+  const totalPasses = 48;
+  const circlesPerWave = 3;
 
   function createBlueCircle() {
 
-    if (!running || thisRun !== blueRunID || passes >= 48) {
+    if (!running || thisRun !== blueRunID || passes >= totalPasses) {
       return;
     }
 
-    // Create up to 3 circles in each wave
-    const waveSize = Math.min(3, 48 - passes);
+    const waveSize = Math.min(
+      circlesPerWave,
+      totalPasses - passes
+    );
+
     passes += waveSize;
 
     for (let i = 0; i < waveSize; i++) {
 
       setTimeout(function() {
 
-        if (!running || thisRun !== blueRunID) {
-          return;
-        }
+        if (!running || thisRun !== blueRunID) return;
 
         const circle = document.createElement("div");
+
         circle.className = "blueCircleExtra";
 
         // Random starting position
@@ -105,7 +428,8 @@ function startBlueCircle() {
           }
 
           circle.style.transition = "left 0.7s linear";
-          circle.style.left = (window.innerWidth + 80) + "px";
+          circle.style.left =
+            (window.innerWidth + 80) + "px";
 
         }, 30);
 
@@ -117,46 +441,47 @@ function startBlueCircle() {
       }, i * 120);
     }
 
-    // Finish after the final wave
-    if (passes >= 48) {
+    // Start another wave
+    if (passes < totalPasses) {
 
+      const nextDelay =
+        Math.random() * 600 + 500;
+
+      setTimeout(createBlueCircle, nextDelay);
+
+    } else {
+
+      // Wait for the final wave to finish
       setTimeout(function() {
 
         if (running && thisRun === blueRunID) {
           finishGame();
         }
 
-      }, 1100);
-
-    } else {
-
-      // Random delay before the next wave
-      const nextDelay = Math.random() * 600 + 500;
-
-      setTimeout(createBlueCircle, nextDelay);
+      }, (waveSize - 1) * 120 + 1200);
     }
   }
 
   // Random first wave
-  const firstDelay = Math.random() * 2000 + 300;
+  const firstDelay =
+    Math.random() * 2000 + 300;
 
   setTimeout(createBlueCircle, firstDelay);
 }
-
 
 /* ORANGE DIAMOND */
 
 function startOrangeDiamond() {
 
-  const delay = Math.random() * 17000 + 8000;
+  const delay =
+    Math.random() * 17000 + 8000;
 
   orangeTimer = setTimeout(function() {
 
-    if (!running) {
-      return;
-    }
+    if (!running) return;
 
-    const diamond = document.getElementById("orangeDiamond");
+    const diamond =
+      document.getElementById("orangeDiamond");
 
     // Random height
     const randomY =
@@ -166,35 +491,36 @@ function startOrangeDiamond() {
     diamond.style.left = "-70px";
     diamond.style.opacity = "1";
 
-    // Orange speed: 0.3 seconds
+    // Orange diamond movement
     diamond.style.transition = "left 0.3s linear";
 
     setTimeout(function() {
 
-      if (!running) {
-        return;
-      }
+      if (!running) return;
 
-      diamond.style.left = (window.innerWidth + 70) + "px";
+      diamond.style.left =
+        (window.innerWidth + 70) + "px";
 
     }, 20);
 
     setTimeout(function() {
 
-      diamond.style.opacity = "0";
+      if (running) {
+        diamond.style.opacity = "0";
+      }
 
     }, 600);
 
   }, delay);
 }
 
-
 /* FINISH GAME */
 
 function finishGame() {
 
-  running = false;
+  if (!running) return;
 
+  running = false;
   blueRunID++;
 
   if (orangeTimer) {
@@ -209,7 +535,15 @@ function finishGame() {
   document.getElementById("game").classList.add("hidden");
   document.getElementById("loading").classList.remove("hidden");
 
-  window.location.href = "https://tally.so/r/ODM1zg";
+  // Open the original Tally survey
+  setTimeout(function() {
+    window.location.href = "https://tally.so/r/ODM1zg";
+  }, 1200);
 }
 
 </script>
+
+</body>
+</html>
+
+
