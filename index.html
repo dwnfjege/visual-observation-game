@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,7 +25,6 @@ body {
 .hidden { display: none !important; }
 
 /* INTRO */
-
 #intro {
   background: #111;
   color: white;
@@ -68,7 +68,6 @@ button {
 button:hover { opacity: 0.85; }
 
 /* GAME */
-
 #game { background: #eee; }
 
 #gameArea {
@@ -79,10 +78,9 @@ button:hover { opacity: 0.85; }
   background: #f2f2f2;
 }
 
-/* BLUE CIRCLES */
-
 #blueCircle { display: none; }
 
+/* BLUE CIRCLES */
 .blueCircleExtra {
   position: absolute;
   border-radius: 50%;
@@ -92,7 +90,6 @@ button:hover { opacity: 0.85; }
 }
 
 /* DISTRACTIONS */
-
 .shape { position: absolute; }
 
 #shape1 {
@@ -203,13 +200,12 @@ button:hover { opacity: 0.85; }
   transform: rotate(45deg);
 }
 
-/* SMALL ORANGE DIAMOND */
-
+/* SUBTLE ORANGE DIAMOND */
 #orangeDiamond {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  background: orange;
+  width: 8px;
+  height: 8px;
+  background: #c77a32;
   transform: rotate(45deg);
   left: -70px;
   opacity: 0;
@@ -218,7 +214,6 @@ button:hover { opacity: 0.85; }
 }
 
 /* LOADING */
-
 #loading {
   background: #111;
   color: white;
@@ -235,7 +230,6 @@ button:hover { opacity: 0.85; }
 <body>
 
 <!-- INTRO -->
-
 <div id="intro" class="screen">
   <div class="card">
     <h1>Visual Observation Game</h1>
@@ -264,7 +258,6 @@ button:hover { opacity: 0.85; }
 </div>
 
 <!-- GAME -->
-
 <div id="game" class="screen hidden">
   <div id="gameArea">
 
@@ -289,7 +282,6 @@ button:hover { opacity: 0.85; }
 </div>
 
 <!-- LOADING -->
-
 <div id="loading" class="screen hidden">
   <div class="loadingText">
     <p>Thank you for participating.</p>
@@ -305,7 +297,6 @@ let blueRunID = 0;
 let gameTimers = [];
 
 /* MANAGED TIMERS */
-
 function gameTimeout(callback, delay) {
   const timer = setTimeout(callback, delay);
   gameTimers.push(timer);
@@ -313,7 +304,6 @@ function gameTimeout(callback, delay) {
 }
 
 /* START GAME */
-
 function startGame() {
   if (running) return;
 
@@ -329,7 +319,6 @@ function startGame() {
 }
 
 /* RESET GAME */
-
 function resetGame() {
   gameTimers.forEach(clearTimeout);
   gameTimers = [];
@@ -353,7 +342,6 @@ function resetGame() {
 }
 
 /* BLUE CIRCLES */
-
 function startBlueCircle() {
   const thisRun = blueRunID;
   let passes = 0;
@@ -396,7 +384,6 @@ function startBlueCircle() {
             return;
           }
 
-          // BLUE CIRCLE SPEED: 1.7 SECONDS
           circle.style.transition = "left 1.7s linear";
           circle.style.left = (window.innerWidth + 80) + "px";
         }, 30);
@@ -425,9 +412,8 @@ function startBlueCircle() {
 }
 
 /* ORANGE DIAMOND */
-
 function startOrangeDiamond() {
-  const delay = Math.random() * 17000 + 8000;
+  const delay = Math.random() * 12000 + 8000;
 
   orangeTimer = gameTimeout(function() {
     if (!running) return;
@@ -437,17 +423,18 @@ function startOrangeDiamond() {
     const randomY =
       Math.random() * (window.innerHeight - 100) + 50;
 
+    diamond.style.transition = "none";
     diamond.style.top = randomY + "px";
-    diamond.style.left = "-70px";
-    diamond.style.opacity = "1";
+    diamond.style.left = "-30px";
+    diamond.style.opacity = "0.85";
 
-    // ORANGE DIAMOND SPEED: 0.12 SECONDS
-    diamond.style.transition = "left 0.12s linear";
-
-    gameTimeout(function() {
+    requestAnimationFrame(function() {
       if (!running) return;
-      diamond.style.left = (window.innerWidth + 70) + "px";
-    }, 20);
+
+      // ORANGE DIAMOND SPEED: 0.2 SECONDS
+      diamond.style.transition = "left 0.2s linear";
+      diamond.style.left = (window.innerWidth + 30) + "px";
+    });
 
     gameTimeout(function() {
       if (running) diamond.style.opacity = "0";
@@ -457,7 +444,6 @@ function startOrangeDiamond() {
 }
 
 /* FINISH GAME */
-
 function finishGame() {
   if (!running) return;
 
@@ -479,7 +465,6 @@ function finishGame() {
   document.getElementById("game").classList.add("hidden");
   document.getElementById("loading").classList.remove("hidden");
 
-  // ORIGINAL TALLY SURVEY
   setTimeout(function() {
     window.location.href = "https://tally.so/r/ODM1zg";
   }, 1200);
