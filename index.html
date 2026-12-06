@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +7,7 @@
 <title>Visual Observation Game</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -23,9 +20,7 @@ body {
   height: 100vh;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 /* INTRO */
 
@@ -46,9 +41,7 @@ body {
   border-radius: 18px;
 }
 
-.card h1 {
-  margin-top: 0;
-}
+.card h1 { margin-top: 0; }
 
 .card p {
   font-size: 18px;
@@ -71,15 +64,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.85;
-}
+button:hover { opacity: 0.85; }
 
 /* GAME */
 
-#game {
-  background: #eee;
-}
+#game { background: #eee; }
 
 #gameArea {
   position: relative;
@@ -91,9 +80,7 @@ button:hover {
 
 /* BLUE CIRCLES */
 
-#blueCircle {
-  display: none;
-}
+#blueCircle { display: none; }
 
 .blueCircleExtra {
   position: absolute;
@@ -105,9 +92,7 @@ button:hover {
 
 /* DISTRACTIONS */
 
-.shape {
-  position: absolute;
-}
+.shape { position: absolute; }
 
 #shape1 {
   width: 35px;
@@ -242,9 +227,7 @@ button:hover {
   text-align: center;
 }
 
-.loadingText {
-  font-size: 22px;
-}
+.loadingText { font-size: 22px; }
 </style>
 </head>
 
@@ -254,7 +237,6 @@ button:hover {
 
 <div id="intro" class="screen">
   <div class="card">
-
     <h1>Visual Observation Game</h1>
 
     <p class="warning">
@@ -277,7 +259,6 @@ button:hover {
     </p>
 
     <button onclick="startGame()">Start</button>
-
   </div>
 </div>
 
@@ -333,11 +314,9 @@ function gameTimeout(callback, delay) {
 /* START GAME */
 
 function startGame() {
-
   if (running) return;
 
   running = true;
-
   resetGame();
 
   document.getElementById("intro").classList.add("hidden");
@@ -351,7 +330,6 @@ function startGame() {
 /* RESET GAME */
 
 function resetGame() {
-
   gameTimers.forEach(clearTimeout);
   gameTimers = [];
 
@@ -376,7 +354,6 @@ function resetGame() {
 /* BLUE CIRCLES */
 
 function startBlueCircle() {
-
   const thisRun = blueRunID;
   let passes = 0;
 
@@ -384,29 +361,21 @@ function startBlueCircle() {
   const circlesPerWave = 3;
 
   function createBlueCircle() {
-
     if (!running || thisRun !== blueRunID || passes >= totalPasses) {
       return;
     }
 
-    const waveSize = Math.min(
-      circlesPerWave,
-      totalPasses - passes
-    );
-
+    const waveSize = Math.min(circlesPerWave, totalPasses - passes);
     passes += waveSize;
 
     for (let i = 0; i < waveSize; i++) {
-
       gameTimeout(function() {
-
         if (!running || thisRun !== blueRunID) return;
 
         const circle = document.createElement("div");
         circle.className = "blueCircleExtra";
 
-        circle.style.left =
-          (-80 - Math.random() * 100) + "px";
+        circle.style.left = (-80 - Math.random() * 100) + "px";
 
         const randomY =
           Math.random() * (window.innerHeight - 120) + 60;
@@ -421,65 +390,48 @@ function startBlueCircle() {
         document.getElementById("gameArea").appendChild(circle);
 
         gameTimeout(function() {
-
           if (!running || thisRun !== blueRunID) {
             circle.remove();
             return;
           }
 
-          // BLUE CIRCLE SPEED: 1.5 SECONDS
-          circle.style.transition = "left 1.5s linear";
-          circle.style.left =
-            (window.innerWidth + 80) + "px";
-
+          // BLUE CIRCLE SPEED: 1.7 SECONDS
+          circle.style.transition = "left 1.7s linear";
+          circle.style.left = (window.innerWidth + 80) + "px";
         }, 30);
 
-        // Remove after crossing
         gameTimeout(function() {
           circle.remove();
-        }, 1900);
+        }, 2100);
 
       }, i * 120);
     }
 
     if (passes < totalPasses) {
-
-      const nextDelay =
-        Math.random() * 600 + 500;
-
+      const nextDelay = Math.random() * 600 + 500;
       gameTimeout(createBlueCircle, nextDelay);
-
     } else {
-
       gameTimeout(function() {
-
         if (running && thisRun === blueRunID) {
           finishGame();
         }
-
-      }, (waveSize - 1) * 120 + 2000);
+      }, (waveSize - 1) * 120 + 2200);
     }
   }
 
-  const firstDelay =
-    Math.random() * 2000 + 300;
-
+  const firstDelay = Math.random() * 2000 + 300;
   gameTimeout(createBlueCircle, firstDelay);
 }
 
 /* ORANGE DIAMOND */
 
 function startOrangeDiamond() {
-
-  const delay =
-    Math.random() * 17000 + 8000;
+  const delay = Math.random() * 17000 + 8000;
 
   orangeTimer = gameTimeout(function() {
-
     if (!running) return;
 
-    const diamond =
-      document.getElementById("orangeDiamond");
+    const diamond = document.getElementById("orangeDiamond");
 
     const randomY =
       Math.random() * (window.innerHeight - 100) + 50;
@@ -488,24 +440,16 @@ function startOrangeDiamond() {
     diamond.style.left = "-70px";
     diamond.style.opacity = "1";
 
-    // ORANGE DIAMOND SPEED: 0.15 SECONDS
-    diamond.style.transition = "left 0.15s linear";
+    // ORANGE DIAMOND SPEED: 0.08 SECONDS
+    diamond.style.transition = "left 0.08s linear";
 
     gameTimeout(function() {
-
       if (!running) return;
-
-      diamond.style.left =
-        (window.innerWidth + 70) + "px";
-
+      diamond.style.left = (window.innerWidth + 70) + "px";
     }, 20);
 
     gameTimeout(function() {
-
-      if (running) {
-        diamond.style.opacity = "0";
-      }
-
+      if (running) diamond.style.opacity = "0";
     }, 600);
 
   }, delay);
@@ -514,7 +458,6 @@ function startOrangeDiamond() {
 /* FINISH GAME */
 
 function finishGame() {
-
   if (!running) return;
 
   running = false;
